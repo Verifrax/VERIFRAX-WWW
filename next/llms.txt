@@ -1,0 +1,73 @@
+# VERIFRAX
+
+> Proof for machine action. Seal a file in the browser and anyone can verify it. Nothing is uploaded and no account is needed.
+
+This page describes VERIFRAX and lets you try it. It does not define truth; the repositories do.
+
+## Try it
+
+- Page: https://www.verifrax.net/next/
+- Seal: choose a file or type a sentence. A SHA-256 fingerprint is computed on the device and signed with a key that never leaves the browser.
+- Verify: paste a proof and choose the file. The verdict is computed on the device.
+- Share: a proof fits in a link of the form https://www.verifrax.net/next/#p=<base64url of the canonical proof>. The file is never in the link.
+
+## Verdicts
+
+- PASS: The signature is valid and the supplied file is the one that was sealed.
+- FAIL: The proof is malformed, was altered, or was not signed by the key it names. Rely on nothing it states.
+- INDETERMINATE: The signature is valid but no file was supplied, or the signature algorithm is unavailable in this runtime.
+- CONTRADICTED: The signature is valid, but the supplied file is not the one that was sealed.
+
+## What a seal does not prove
+
+- Who holds the key. A key is self-declared until someone you trust vouches for it.
+- When the seal was made. The time comes from the signer's own clock.
+- That the content is true, safe or lawful. Only that it has not changed.
+- That anyone kept a copy. Keep the proof with the file.
+
+## For code
+
+- Proof format verifrax.proof.v1: https://www.verifrax.net/next/proof.schema.json
+- Library, one file, no dependencies (browser and Node 20+): https://www.verifrax.net/next/assets/proof.js
+- Command line: https://www.verifrax.net/next/assets/cli.mjs (exit code 0 only on PASS)
+- Algorithms: Ed25519, ECDSA-P256-SHA256
+- Canonical form: JSON with object keys sorted, no whitespace, scalars as JSON writes them. The signature covers every field except `signature`.
+
+## The system this page projects
+
+Everything enters through the front gate, ADMISSORIUM. Nine chambers each own one question:
+
+- SYNTAGMARIUM (law): What may count?
+- ORBISTIUM (state): What does count now, and what counted at each accepted epoch?
+- CONSONORIUM (reconciliation): What drifted, what must be repaired, and what must be quarantined?
+- TACHYRIUM (cognition): What is the best bounded machine-legible candidate understanding?
+- AUCTORISEAL (authority): Who may authorize?
+- CORPIFORM (execution): What ran under authority?
+- VERIFRAX (verification): What verified?
+- ANAGNORIUM (terminal recognition): What truth has now become unavoidable?
+- REGRESSORIUM (terminal recourse): What now must follow?
+
+A machine action travels nine stages:
+
+1. claim: untrusted material enters candidate path
+2. admissibility: candidate material is checked before materialization (ADMISSORIUM)
+3. authority: authority scope is checked (AUCTORISEAL)
+4. execution: governed execution runs under authority (CORPIFORM)
+5. receipt: execution receipt anchors what ran (CORPIFORM)
+6. verification: verification evaluates evidence (VERIFRAX / VERIFRAX-verify)
+7. recognition: terminal recognition evaluates unavoidable meaning (ANAGNORIUM)
+8. recourse: terminal recourse routes what follows (REGRESSORIUM)
+9. permanence: archive/reference preserves projection and evidence references (SIGILLARIUM)
+
+## Checking this page
+
+- Signed projection data: https://www.verifrax.net/data/projection-attestation.json
+- Projection key fingerprint (SHA-256 of the public key): 8d2bf624829322e075b4afca900f97c88b4b5ba5729a307ce2bf32661933ff7b
+- FULL_OBSERVATORY: Every check passed. Shown at full authority.
+- SAFE_PROJECTION: Signed data intact, but something it attests could not be confirmed. Authority is visibly reduced.
+- BLOCKED_PROJECTION: Signed data missing, altered, or not signed by the pinned key. Structure only.
+
+## Contact
+
+- contact@verifrax.net
+- Source: https://github.com/Verifrax

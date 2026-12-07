@@ -1,0 +1,31 @@
+name: front-door
+
+on:
+  pull_request:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Library, schema, gate, command line, generated files
+        run: node scripts/check-front-door.mjs --no-browser
+
+      - name: Install a browser
+        run: |
+          npm install --no-save playwright
+          npx playwright install chromium --with-deps
+
+      - name: The page itself, in a real browser
+        run: node scripts/check-front-door.mjs --require-browser

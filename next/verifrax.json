@@ -1,0 +1,463 @@
+{
+  "schema": "verifrax.site.v1",
+  "name": "VERIFRAX",
+  "summary": "Proof for machine action. Seal a file in the browser and anyone can verify it. Nothing is uploaded and no account is needed.",
+  "url": "https://www.verifrax.net/next/",
+  "source": "https://github.com/Verifrax",
+  "contact": "contact@verifrax.net",
+  "boundary": {
+    "projection_type": "DERIVED_PROJECTION",
+    "truth_warning": "NOT_TRUTH_SOURCE",
+    "note": "This page describes VERIFRAX and lets you try it. It does not define truth; the repositories do."
+  },
+  "proof": {
+    "schema": "verifrax.proof.v1",
+    "schema_url": "https://www.verifrax.net/next/proof.schema.json",
+    "library": "https://www.verifrax.net/next/assets/proof.js",
+    "cli": "https://www.verifrax.net/next/assets/cli.mjs",
+    "algorithms": [
+      "Ed25519",
+      "ECDSA-P256-SHA256"
+    ],
+    "canonical_form": "JSON with object keys sorted, no whitespace, scalars as JSON writes them. The signature covers every field except `signature`.",
+    "verification_reference": "https://www.verifrax.net/next/",
+    "share_link": "https://www.verifrax.net/next/#p=<base64url of the canonical proof>",
+    "verdicts": {
+      "PASS": "The signature is valid and the supplied file is the one that was sealed.",
+      "FAIL": "The proof is malformed, was altered, or was not signed by the key it names. Rely on nothing it states.",
+      "INDETERMINATE": "The signature is valid but no file was supplied, or the signature algorithm is unavailable in this runtime.",
+      "CONTRADICTED": "The signature is valid, but the supplied file is not the one that was sealed."
+    },
+    "does_not_prove": [
+      "Who holds the key. A key is self-declared until someone you trust vouches for it.",
+      "When the seal was made. The time comes from the signer's own clock.",
+      "That the content is true, safe or lawful. Only that it has not changed.",
+      "That anyone kept a copy. Keep the proof with the file."
+    ]
+  },
+  "projection": {
+    "manifest": "https://www.verifrax.net/data/verifrax-observatory.json",
+    "receipt": "https://www.verifrax.net/data/projection-receipt.json",
+    "ledger": "https://www.verifrax.net/data/projection-ledger.json",
+    "attestation": "https://www.verifrax.net/data/projection-attestation.json",
+    "public_key": "https://www.verifrax.net/data/projection-public-key.json",
+    "key_fingerprint_sha256": "8d2bf624829322e075b4afca900f97c88b4b5ba5729a307ce2bf32661933ff7b",
+    "manifest_sha256": "e53f5b5495d225d86c796cea50747cf28a057bdfcd7fd2bdb9644423e34d644a",
+    "modes": {
+      "FULL_OBSERVATORY": "Every check passed. Shown at full authority.",
+      "SAFE_PROJECTION": "Signed data intact, but something it attests could not be confirmed. Authority is visibly reduced.",
+      "BLOCKED_PROJECTION": "Signed data missing, altered, or not signed by the pinned key. Structure only."
+    }
+  },
+  "system": {
+    "front_gate": {
+      "name": "ADMISSORIUM",
+      "repository": "https://github.com/Verifrax/ADMISSORIUM"
+    },
+    "chambers": [
+      {
+        "name": "SYNTAGMARIUM",
+        "owns": "law",
+        "question": "What may count?",
+        "repository": "https://github.com/Verifrax/SYNTAGMARIUM"
+      },
+      {
+        "name": "ORBISTIUM",
+        "owns": "state",
+        "question": "What does count now, and what counted at each accepted epoch?",
+        "repository": "https://github.com/Verifrax/ORBISTIUM"
+      },
+      {
+        "name": "CONSONORIUM",
+        "owns": "reconciliation",
+        "question": "What drifted, what must be repaired, and what must be quarantined?",
+        "repository": "https://github.com/Verifrax/CONSONORIUM"
+      },
+      {
+        "name": "TACHYRIUM",
+        "owns": "cognition",
+        "question": "What is the best bounded machine-legible candidate understanding?",
+        "repository": "https://github.com/Verifrax/TACHYRIUM"
+      },
+      {
+        "name": "AUCTORISEAL",
+        "owns": "authority",
+        "question": "Who may authorize?",
+        "repository": "https://github.com/Verifrax/AUCTORISEAL"
+      },
+      {
+        "name": "CORPIFORM",
+        "owns": "execution",
+        "question": "What ran under authority?",
+        "repository": "https://github.com/Verifrax/CORPIFORM"
+      },
+      {
+        "name": "VERIFRAX",
+        "owns": "verification",
+        "question": "What verified?",
+        "repository": "https://github.com/Verifrax/VERIFRAX"
+      },
+      {
+        "name": "ANAGNORIUM",
+        "owns": "terminal recognition",
+        "question": "What truth has now become unavoidable?",
+        "repository": "https://github.com/Verifrax/ANAGNORIUM"
+      },
+      {
+        "name": "REGRESSORIUM",
+        "owns": "terminal recourse",
+        "question": "What now must follow?",
+        "repository": "https://github.com/Verifrax/REGRESSORIUM"
+      }
+    ],
+    "journey": [
+      {
+        "stage": "claim",
+        "meaning": "untrusted material enters candidate path",
+        "handled_by": null
+      },
+      {
+        "stage": "admissibility",
+        "meaning": "candidate material is checked before materialization",
+        "handled_by": "ADMISSORIUM"
+      },
+      {
+        "stage": "authority",
+        "meaning": "authority scope is checked",
+        "handled_by": "AUCTORISEAL"
+      },
+      {
+        "stage": "execution",
+        "meaning": "governed execution runs under authority",
+        "handled_by": "CORPIFORM"
+      },
+      {
+        "stage": "receipt",
+        "meaning": "execution receipt anchors what ran",
+        "handled_by": "CORPIFORM"
+      },
+      {
+        "stage": "verification",
+        "meaning": "verification evaluates evidence",
+        "handled_by": "VERIFRAX / VERIFRAX-verify"
+      },
+      {
+        "stage": "recognition",
+        "meaning": "terminal recognition evaluates unavoidable meaning",
+        "handled_by": "ANAGNORIUM"
+      },
+      {
+        "stage": "recourse",
+        "meaning": "terminal recourse routes what follows",
+        "handled_by": "REGRESSORIUM"
+      },
+      {
+        "stage": "permanence",
+        "meaning": "archive/reference preserves projection and evidence references",
+        "handled_by": "SIGILLARIUM"
+      }
+    ],
+    "hosts": [
+      {
+        "host": "www.verifrax.net",
+        "role": "public root and commercial entry",
+        "repository": "https://github.com/Verifrax/VERIFRAX-WWW"
+      },
+      {
+        "host": "api.verifrax.net",
+        "role": "execution host boundary",
+        "repository": "https://github.com/Verifrax/VERIFRAX-API"
+      },
+      {
+        "host": "proof.verifrax.net",
+        "role": "proof publication",
+        "repository": "https://github.com/Verifrax/proof"
+      },
+      {
+        "host": "verify.verifrax.net",
+        "role": "public verification",
+        "repository": "https://github.com/Verifrax/VERIFRAX-verify"
+      },
+      {
+        "host": "docs.verifrax.net",
+        "role": "reference documentation",
+        "repository": "https://github.com/Verifrax/VERIFRAX-DOCS"
+      },
+      {
+        "host": "apply.verifrax.net",
+        "role": "intake",
+        "repository": "https://github.com/Verifrax/apply"
+      },
+      {
+        "host": "status.verifrax.net",
+        "role": "status publication",
+        "repository": "https://github.com/Verifrax/VERIFRAX-STATUS"
+      },
+      {
+        "host": "auctoriseal.verifrax.net",
+        "role": "authority reference",
+        "repository": "https://github.com/Verifrax/AUCTORISEAL"
+      },
+      {
+        "host": "corpiform.verifrax.net",
+        "role": "runtime reference",
+        "repository": "https://github.com/Verifrax/CORPIFORM"
+      },
+      {
+        "host": "cicullis.verifrax.net",
+        "role": "enforcement reference",
+        "repository": "https://github.com/Verifrax/cicullis"
+      },
+      {
+        "host": "sigillarium.verifrax.net",
+        "role": "archive/reference",
+        "repository": "https://github.com/Verifrax/SIGILLARIUM"
+      },
+      {
+        "host": "github.com/Verifrax",
+        "role": "public repository perimeter",
+        "repository": "https://github.com/Verifrax/.github"
+      }
+    ],
+    "repositories": [
+      {
+        "name": ".github",
+        "class": "governance-and-topology",
+        "license": "Apache-2.0",
+        "url": "https://github.com/Verifrax/.github"
+      },
+      {
+        "name": "ADMISSORIUM",
+        "class": "admissibility-enforcement-implementation",
+        "license": "AGPL-3.0",
+        "url": "https://github.com/Verifrax/ADMISSORIUM"
+      },
+      {
+        "name": "ANAGNORIUM",
+        "class": "sovereign-chamber",
+        "license": "Apache-2.0",
+        "url": "https://github.com/Verifrax/ANAGNORIUM"
+      },
+      {
+        "name": "ARCHITECTURE",
+        "class": "governance-and-topology",
+        "license": "Apache-2.0",
+        "url": "https://github.com/Verifrax/ARCHITECTURE"
+      },
+      {
+        "name": "AUCTORISEAL",
+        "class": "authority-execution-enforcement-substrate",
+        "license": "AGPL-3.0",
+        "url": "https://github.com/Verifrax/AUCTORISEAL"
+      },
+      {
+        "name": "CONSONORIUM",
+        "class": "sovereign-chamber",
+        "license": "Apache-2.0",
+        "url": "https://github.com/Verifrax/CONSONORIUM"
+      },
+      {
+        "name": "CORPIFORM",
+        "class": "authority-execution-enforcement-substrate",
+        "license": "AGPL-3.0",
+        "url": "https://github.com/Verifrax/CORPIFORM"
+      },
+      {
+        "name": "ORBISTIUM",
+        "class": "sovereign-chamber",
+        "license": "Apache-2.0",
+        "url": "https://github.com/Verifrax/ORBISTIUM"
+      },
+      {
+        "name": "REGRESSORIUM",
+        "class": "sovereign-chamber",
+        "license": "Apache-2.0",
+        "url": "https://github.com/Verifrax/REGRESSORIUM"
+      },
+      {
+        "name": "SIGILLARIUM",
+        "class": "host-owner-implementation",
+        "license": "MPL-2.0",
+        "url": "https://github.com/Verifrax/SIGILLARIUM"
+      },
+      {
+        "name": "SPEEDKIT",
+        "class": "governance-and-topology",
+        "license": "Apache-2.0",
+        "url": "https://github.com/Verifrax/SPEEDKIT"
+      },
+      {
+        "name": "SYNTAGMARIUM",
+        "class": "sovereign-chamber",
+        "license": "Apache-2.0",
+        "url": "https://github.com/Verifrax/SYNTAGMARIUM"
+      },
+      {
+        "name": "TACHYRIUM",
+        "class": "sovereign-chamber",
+        "license": "Apache-2.0",
+        "url": "https://github.com/Verifrax/TACHYRIUM"
+      },
+      {
+        "name": "VERIFRAX",
+        "class": "authored-protocol-and-evidence-core",
+        "license": "Apache-2.0",
+        "url": "https://github.com/Verifrax/VERIFRAX"
+      },
+      {
+        "name": "VERIFRAX-API",
+        "class": "host-owner-implementation",
+        "license": "AGPL-3.0",
+        "url": "https://github.com/Verifrax/VERIFRAX-API"
+      },
+      {
+        "name": "VERIFRAX-DOCS",
+        "class": "host-owner-implementation",
+        "license": "MPL-2.0",
+        "url": "https://github.com/Verifrax/VERIFRAX-DOCS"
+      },
+      {
+        "name": "VERIFRAX-PROFILES",
+        "class": "package-bearing-protocol-surface",
+        "license": "Apache-2.0",
+        "url": "https://github.com/Verifrax/VERIFRAX-PROFILES"
+      },
+      {
+        "name": "VERIFRAX-PY",
+        "class": "sealed-python-distribution-boundary",
+        "license": "Apache-2.0",
+        "url": "https://github.com/Verifrax/VERIFRAX-PY"
+      },
+      {
+        "name": "VERIFRAX-SAMPLES",
+        "class": "operational-tooling-and-validation",
+        "license": "Apache-2.0",
+        "url": "https://github.com/Verifrax/VERIFRAX-SAMPLES"
+      },
+      {
+        "name": "VERIFRAX-SPEC",
+        "class": "package-bearing-protocol-surface",
+        "license": "Apache-2.0",
+        "url": "https://github.com/Verifrax/VERIFRAX-SPEC"
+      },
+      {
+        "name": "VERIFRAX-STATUS",
+        "class": "host-owner-implementation",
+        "license": "MPL-2.0",
+        "url": "https://github.com/Verifrax/VERIFRAX-STATUS"
+      },
+      {
+        "name": "VERIFRAX-SURFACE",
+        "class": "shared-projection-form-infrastructure",
+        "license": "MPL-2.0",
+        "url": "https://github.com/Verifrax/VERIFRAX-SURFACE"
+      },
+      {
+        "name": "VERIFRAX-WWW",
+        "class": "host-owner-implementation",
+        "license": "MPL-2.0",
+        "url": "https://github.com/Verifrax/VERIFRAX-WWW"
+      },
+      {
+        "name": "VERIFRAX-verify",
+        "class": "host-owner-implementation",
+        "license": "Apache-2.0",
+        "url": "https://github.com/Verifrax/VERIFRAX-verify"
+      },
+      {
+        "name": "apply",
+        "class": "host-owner-implementation",
+        "license": "AGPL-3.0",
+        "url": "https://github.com/Verifrax/apply"
+      },
+      {
+        "name": "archicustos",
+        "class": "irreversible-primitive",
+        "license": "Apache-2.0",
+        "url": "https://github.com/Verifrax/archicustos"
+      },
+      {
+        "name": "attestorium",
+        "class": "irreversible-primitive",
+        "license": "Apache-2.0",
+        "url": "https://github.com/Verifrax/attestorium"
+      },
+      {
+        "name": "cicullis",
+        "class": "authority-execution-enforcement-substrate",
+        "license": "AGPL-3.0",
+        "url": "https://github.com/Verifrax/cicullis"
+      },
+      {
+        "name": "guillotine",
+        "class": "irreversible-primitive",
+        "license": "Apache-2.0",
+        "url": "https://github.com/Verifrax/guillotine"
+      },
+      {
+        "name": "irrevocull",
+        "class": "irreversible-primitive",
+        "license": "Apache-2.0",
+        "url": "https://github.com/Verifrax/irrevocull"
+      },
+      {
+        "name": "kairoclasp",
+        "class": "irreversible-primitive",
+        "license": "Apache-2.0",
+        "url": "https://github.com/Verifrax/kairoclasp"
+      },
+      {
+        "name": "limenward",
+        "class": "irreversible-primitive",
+        "license": "Apache-2.0",
+        "url": "https://github.com/Verifrax/limenward"
+      },
+      {
+        "name": "originseal",
+        "class": "irreversible-primitive",
+        "license": "Apache-2.0",
+        "url": "https://github.com/Verifrax/originseal"
+      },
+      {
+        "name": "proof",
+        "class": "host-owner-implementation",
+        "license": "Apache-2.0",
+        "url": "https://github.com/Verifrax/proof"
+      },
+      {
+        "name": "validexor",
+        "class": "irreversible-primitive",
+        "license": "Apache-2.0",
+        "url": "https://github.com/Verifrax/validexor"
+      },
+      {
+        "name": "verifrax-marketplace-smoke",
+        "class": "operational-tooling-and-validation",
+        "license": "Apache-2.0",
+        "url": "https://github.com/Verifrax/verifrax-marketplace-smoke"
+      }
+    ],
+    "questions_buyers_ask": [
+      {
+        "question": "Who was allowed to authorize this action, under what scope, and with what audit trail?",
+        "answered_by": "AUCTORISEAL"
+      },
+      {
+        "question": "What ran, under which authority, with which receipt, and with what reproducible boundary?",
+        "answered_by": "CORPIFORM"
+      },
+      {
+        "question": "What changes were allowed to pass, under which rules, and which gates prevented illegitimate mutation?",
+        "answered_by": "cicullis"
+      },
+      {
+        "question": "What verified, under which public rules, and how can we integrate that verification into risk, compliance, and machine workflows?",
+        "answered_by": "VERIFRAX + VERIFRAX-API"
+      },
+      {
+        "question": "How are certified artifacts issued, surfaced, and referenced without collapsing proof, verification, and archive roles?",
+        "answered_by": "SIGILLARIUM"
+      }
+    ]
+  }
+}
