@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en" data-mode="pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VERIFRAX: proof for machine action</title>
+<meta name="description" content="Seal a file in your browser and anyone can verify it. No account, nothing uploaded. Open source proof for what machines do.">
+<meta name="theme-color" content="#05090f">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="verifrax:data-base" content="../data/">
+<meta name="verifrax:asset-base" content="../">
+<meta name="verifrax:contact" content="contact@verifrax.net">
+<link rel="canonical" href="https://www.verifrax.net/next/">
+<link rel="alternate" type="application/json" href="verifrax.json" title="Machine-readable description">
+<link rel="alternate" type="text/plain" href="llms.txt" title="Plain-text description for language models">
+<link rel="stylesheet" href="assets/door.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"VERIFRAX","applicationCategory":"SecurityApplication","operatingSystem":"Any (browser, Node.js 20+)","description":"Seal a file in your browser and anyone can verify it. Open source proof for what machines do.","url":"https://www.verifrax.net/next/","isAccessibleForFree":true,"codeRepository":"https://github.com/Verifrax"}</script>
+</head>
+<body>
+<canvas id="stage" tabindex="0" aria-label="3D view of the VERIFRAX system. Drag to look around, pinch or scroll to zoom, tap a structure to see what it does. Arrow keys rotate, plus and minus zoom."></canvas>
+<div id="plan" class="plan" hidden></div>
+<div id="labels" class="labels"></div>
+<div class="scrim scrim-top" aria-hidden="true"></div>
+<div class="scrim scrim-bottom" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="brand" href="./">VERIFRAX</a>
+  <button id="mode" class="mode" type="button" data-mode="pending" aria-label="Projection status: checking. Open the audit view.">
+    <span class="mode-dot" aria-hidden="true"></span><span id="mode-text">CHECKING</span>
+  </button>
+</header>
+
+<main>
+  <section class="hero" id="hero" aria-labelledby="h1">
+    <p class="kicker">Open source · verifiable · no account</p>
+    <h1 id="h1">Proof for machine action.</h1>
+    <p class="sub">Seal a file here. Anyone can verify it. Nothing is uploaded.</p>
+    <div class="cta">
+      <button class="btn primary" id="cta-seal" type="button">Seal a file</button>
+      <button class="btn ghost" id="cta-verify" type="button">Verify a proof</button>
+    </div>
+  </section>
+
+  <aside class="inspector" id="inspector" hidden aria-live="polite">
+    <button class="x" id="inspector-close" type="button" aria-label="Close details">×</button>
+    <p class="tag" id="inspector-kind"></p>
+    <h2 id="inspector-name"></h2>
+    <p id="inspector-text"></p>
+    <p class="inspector-actions" id="inspector-actions"></p>
+  </aside>
+
+  <section class="sheet" id="sheet" aria-hidden="true" aria-labelledby="sheet-title">
+    <header class="sheet-head">
+      <h2 id="sheet-title">Seal and verify</h2>
+      <button class="x" id="sheet-close" type="button" aria-label="Close panel">×</button>
+    </header>
+    <div class="sheet-body" id="sheet-body" tabindex="-1">
+
+      <div class="panel" id="panel-station" hidden>
+        <div class="seg" role="tablist" aria-label="Seal or verify">
+          <button role="tab" id="tab-seal" type="button" aria-selected="true" aria-controls="pane-seal">Seal</button>
+          <button role="tab" id="tab-verify" type="button" aria-selected="false" aria-controls="pane-verify">Verify</button>
+        </div>
+
+        <div id="pane-seal" role="tabpanel" aria-labelledby="tab-seal">
+          <label class="drop" for="file-seal">
+            <strong>Choose a file</strong>
+            <span>It stays on this device. The proof carries only its name, size and fingerprint.</span>
+          </label>
+          <input id="file-seal" class="visually-hidden" type="file">
+          <div class="row">
+            <input id="text-seal" type="text" maxlength="500" autocomplete="off" placeholder="or type a sentence to seal" aria-label="Text to seal">
+            <button class="btn small" id="text-seal-go" type="button">Seal</button>
+          </div>
+        </div>
+
+        <div id="pane-verify" role="tabpanel" aria-labelledby="tab-verify" hidden>
+          <label class="field" for="proof-in">Proof</label>
+          <textarea id="proof-in" rows="3" spellcheck="false" autocomplete="off" placeholder="Paste a proof here"></textarea>
+          <label class="drop compact" for="file-verify">
+            <strong>Choose the file to check</strong>
+            <span>Compared on this device.</span>
+          </label>
+          <input id="file-verify" class="visually-hidden" type="file">
+        </div>
+
+        <div class="progress" id="progress" hidden>
+          <div class="progress-track"><div class="progress-bar" id="progress-bar"></div></div>
+          <span id="progress-text"></span>
+        </div>
+        <p class="error" id="station-error" hidden role="alert"></p>
+        <div class="result" id="result" hidden aria-live="polite"></div>
+      </div>
+
+      <div class="panel" id="panel-builder" hidden>
+        <p class="lede">One file. No dependencies. The same code in the browser and in Node 20+.</p>
+        <h3>Verify a proof</h3>
+        <pre class="code" id="snip-verify"></pre>
+        <button class="btn small ghost" type="button" data-copy="snip-verify">Copy</button>
+        <h3>Seal from a pipeline</h3>
+        <pre class="code" id="snip-cli"></pre>
+        <button class="btn small ghost" type="button" data-copy="snip-cli">Copy</button>
+        <p class="fine">Exit code 0 means PASS. Anything else stops the pipeline.</p>
+        <h3>Reference</h3>
+        <ul class="links">
+          <li><a href="proof.schema.json" data-inline>Proof format</a><span>JSON Schema for verifrax.proof.v1</span></li>
+          <li><a href="assets/proof.js" data-inline>proof.js</a><span>the whole library, readable in one sitting</span></li>
+          <li><a href="https://github.com/Verifrax" target="_blank" rel="noopener">github.com/Verifrax</a><span>every repository in this scene</span></li>
+        </ul>
+      </div>
+
+      <div class="panel" id="panel-auditor" hidden>
+        <p class="lede">Do not trust this page. Check it.</p>
+        <p id="gate-summary" class="summary"></p>
+        <ol class="checks" id="gate-checks"></ol>
+        <h3>Projection key</h3>
+        <p class="mono wrap" id="key-fingerprint"></p>
+        <p class="fine">SHA-256 of the public key that signs this projection. Compare it with the copy kept in the repository at next/README.md. A page that swapped its own key cannot change that one.</p>
+        <h3>Self-test</h3>
+        <p class="fine">Seals a random value in this browser, then tries three ways to cheat.</p>
+        <button class="btn small ghost" id="selftest" type="button">Run the tamper test</button>
+        <ol class="checks" id="selftest-out"></ol>
+        <h3>What a seal does not prove</h3>
+        <ul class="plain">
+          <li>Who holds the key. A key is self-declared until someone you trust vouches for it.</li>
+          <li>When it was sealed. The time comes from the signer's own clock.</li>
+          <li>That the content is true, safe or lawful. Only that it has not changed.</li>
+          <li>That anyone kept a copy. Keep the proof with the file.</li>
+        </ul>
+      </div>
+
+      <div class="panel" id="panel-buyer" hidden>
+        <p class="lede">Evidence your auditor can check without asking us.</p>
+        <p class="fine">Five questions a regulator, customer or insurer will ask about automated work. Each one maps to a part of this system.</p>
+        <ol class="products" id="products"></ol>
+        <a class="btn primary" id="cta-mail" href="mailto:contact@verifrax.net?subject=VERIFRAX%20demo">Book a demo</a>
+        <p class="contact"><span class="mono" id="contact-text">contact@verifrax.net</span>
+          <button class="btn small ghost" type="button" id="contact-copy">Copy address</button></p>
+      </div>
+
+      <div class="panel" id="panel-machine" hidden>
+        <p class="lede">Made to be read by agents, not only by people.</p>
+        <ul class="links">
+          <li><a href="verifrax.json" data-inline>verifrax.json</a><span>what this is, the verdicts, where things live</span></li>
+          <li><a href="llms.txt" data-inline>llms.txt</a><span>the same, as plain text</span></li>
+          <li><a href="proof.schema.json" data-inline>proof.schema.json</a><span>the proof format</span></li>
+          <li><a id="link-manifest" href="../data/verifrax-observatory.json" data-inline>projection manifest</a><span>the signed data this scene is drawn from</span></li>
+        </ul>
+        <h3>Everything in this scene</h3>
+        <p class="fine">Counted from what is drawn, compared with what the manifest lists.</p>
+        <table class="census" id="census"><tbody></tbody></table>
+        <div id="index" class="index"></div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<nav class="dock" aria-label="Perspectives">
+  <div class="chips" id="chips">
+    <button type="button" class="chip" data-view="visitor" aria-pressed="true">Visitor</button>
+    <button type="button" class="chip" data-view="builder" aria-pressed="false">Builder</button>
+    <button type="button" class="chip" data-view="auditor" aria-pressed="false">Auditor</button>
+    <button type="button" class="chip" data-view="buyer" aria-pressed="false">Buyer</button>
+    <button type="button" class="chip" data-view="machine" aria-pressed="false">Machine</button>
+  </div>
+  <p class="note">A derived projection, not a truth source. <span id="preview-note" hidden>Preview build: share links open once this is live.</span></p>
+</nav>
+
+<noscript><p class="noscript">This page seals and verifies files inside your browser, so it needs JavaScript. The machine-readable description is at <a href="verifrax.json">verifrax.json</a>.</p></noscript>
+<script type="module" src="assets/door.js"></script>
+</body>
+</html>
