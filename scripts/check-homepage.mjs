@@ -13,6 +13,7 @@
  *   4. in a browser the root page and /next report the same mode and the same census, from the same files
  *   5. the scene is the page's space: one canvas fixed to the window, covering it, with nothing framing or clipping it
  */
+import { createHash } from "node:crypto";
 import { createServer } from "node:http";
 import { readFile, readdir, stat } from "node:fs/promises";
 import { createRequire } from "node:module";
@@ -77,8 +78,20 @@ async function checkFiles() {
 
   section("3. The root page routes and executes nothing");
   const html = await text("index.html");
-  const scripts = [...html.matchAll(/<script\b([^>]*)>/g)].map((m) => m[1].trim());
+  const tags = [...html.matchAll(/<script\b([^>]*)>/g)].map((m) => m[1].trim());
+  const scripts = tags.filter((tag) => !/\btype="application\/json"/.test(tag));
   ok("it runs one script: its own module", same(scripts, [`type="module" src="${world.module}"`]), scripts.join(" | "));
+  /* The one other script element is data that nothing runs: what the root states about its own standing. */
+  const lock = /<script id="verifrax-chainlock-projection-metadata" type="application\/json">([\s\S]*?)<\/script>/.exec(html);
+  let standing = null;
+  try { standing = JSON.parse(lock[1]); } catch { /* reported below */ }
+  ok("it still states its standing as a projection, as data and unchanged",
+    tags.length === 2 && Boolean(standing) && standing.object_type === "RootProjectionCountOntology" && standing.truth_warning === "DERIVED_PROJECTION_NOT_TRUTH_SOURCE" &&
+    createHash("sha256").update(lock[1]).digest("hex") === "75854b87de2e69a81e3e7a6a0072f255b78e3e259e106991cbfd9e8076c111fe", standing ? standing.object_type : "missing");
+  ok("what it states about counts agrees with the signed projection data", Boolean(standing) && await (async () => {
+    const manifest = JSON.parse(await text("data/verifrax-observatory.json"));
+    return standing.sovereign_chamber_count === (manifest.chambers || []).length && standing.public_repository_count === (manifest.repositories || manifest.repos || []).length;
+  })());
   const sheets = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)">/g)].map((m) => m[1]);
   ok("it uses one stylesheet: its own", same(sheets, [world.stylesheet]), sheets.join(" "));
   const preloads = [...html.matchAll(/<link rel="modulepreload" href="([^"]+)">/g)].map((m) => m[1]);

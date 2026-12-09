@@ -64,6 +64,36 @@ SHARED = [
 ]
 
 
+# What the root page states about its own standing: it is a projection, subordinate to the admitted chain.
+# Carried over unchanged from the page this one replaces. It is data, not a script: nothing runs it.
+CHAINLOCK = r'''      <!-- VERIFRAX_CHAINLOCK_PROJECTION_METADATA_BEGIN -->
+      <script id="verifrax-chainlock-projection-metadata" type="application/json">
+{
+  "object_type": "RootProjectionCountOntology",
+  "truth_warning": "DERIVED_PROJECTION_NOT_TRUTH_SOURCE",
+  "chain_lock_ref": "https://github.com/Verifrax/ORBISTIUM/blob/main/chains/current/minimum-object-chain-lock-0001.json",
+  "admissions_ref": "https://github.com/Verifrax/.github/blob/main/governance/ADMISSIONS.json",
+  "projection_lock_ref": "https://github.com/Verifrax/CONSONORIUM/blob/main/projections/current/projection-lock-0001.json",
+  "governed_repository_count": 35,
+  "public_repository_count": 36,
+  "sovereign_chamber_count": 9,
+  "host_count": 12,
+  "npm_package_count": 18,
+  "core_package_order_count": 16,
+  "pypi_package_boundary_count": 1,
+  "private_internal_package_count": 1,
+  "public_sentence": "VERIFRAX has published a first active bounded constitutional object chain for artifact-0005. Public deference is limited to that admitted chain and its replay bundle. Public hosts, READMEs, packages, SDKs, and observatory projections are subordinate surfaces and may not expand the chain by implication.",
+  "root_short_sentence": "First active object chain live. Replay-bounded. Projection-subordinate."
+}
+      </script>
+      <section id="chainlock-projection-subordination" hidden aria-hidden="true">
+        <h2>Chainlock projection subordination</h2>
+        <p>35 governed repositories. 36 public repositories. First active object chain live. Replay-bounded. Projection-subordinate.</p>
+      </section>
+      <!-- VERIFRAX_CHAINLOCK_PROJECTION_METADATA_END -->
+'''
+
+
 def read_json(path: Path):
     return json.loads(path.read_text(encoding="utf-8"))
 
@@ -236,6 +266,7 @@ def render(cfg, surface_sha, world):
       <p id="inspector-text"></p>
       <div class="inspector-actions" id="inspector-actions"></div>
     </div>
+{CHAINLOCK.rstrip()}
   </main>
 </body>
 </html>
