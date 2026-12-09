@@ -1,416 +1,120 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-mode="pending">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27;; style-src &#x27;self&#x27;; style-src-attr &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data: blob:; connect-src &#x27;self&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
   <title>VERIFRAX</title>
-  <meta name="description" content="Canonical public entry for the VERIFRAX system. Root surface only.">
+  <meta name="description" content="Proof for machine action. Canonical public entry for the VERIFRAX system. Root surface only.">
   <link rel="canonical" href="https://www.verifrax.net/">
-  <link rel="stylesheet" href="assets/surface.css">
+  <link rel="stylesheet" href="assets/world/home.css">
+  <link rel="modulepreload" href="next/assets/proof.js">
+  <link rel="modulepreload" href="next/assets/gate.js">
+  <link rel="modulepreload" href="next/assets/layout.js">
+  <link rel="modulepreload" href="next/assets/scene.js">
+  <link rel="modulepreload" href="next/vendor/three.module.min.js">
+  <script type="module" src="assets/world/home.js"></script>
 </head>
 <body>
-  <main class="surface stack">
+  <main class="home" id="home">
+    <header class="bar">
+      <a class="mark" href="./">VERIFRAX</a>
+      <nav class="nav" aria-label="Sections">
+        <a href="https://github.com/Verifrax">Repositories</a>
+        <a href="https://docs.verifrax.net/">Documentation</a>
+        <a href="https://api.verifrax.net/">API</a>
+        <a href="https://apply.verifrax.net/">Apply</a>
+      </nav>
+    </header>
 
-    <section id="observatory-webgl-runtime" class="observatory-webgl-runtime" aria-label="VERIFRAX Constitutional Observatory real WebGL runtime">
-      <div class="oc-stage" data-runtime-stage></div>
+    <div class="column">
+      <p class="kicker">VERIFRAX / www</p>
+      <h1>VERIFRAX</h1>
+      <p class="statement">Proof for machine action.</p>
+      <p class="lead">Canonical public entry for the VERIFRAX system.</p>
+      <p class="actions">
+        <a class="btn primary" href="next/#seal">Seal a file</a>
+        <a class="btn ghost" href="https://verify.verifrax.net/">Verify a proof</a>
+      </p>
+      <p class="fine" id="census-line" aria-live="polite"></p>
+      <p class="boundary">This surface is the public root only. It presents entry and routing only. It does not issue authority, execute governed actions, verify published material, publish proof, serve archive/reference, or accept intake.</p>
 
-      <header class="oc-topbar">
-        <div class="oc-brand">
-          <strong>VERIFRAX</strong>
-          <span>Constitutional Observatory</span>
-        </div>
-        <nav>
-          <a href="https://github.com/Verifrax">Repositories</a>
-          <a href="https://docs.verifrax.net">Documentation</a>
-          <a href="https://api.verifrax.net">API</a>
-          <a href="https://apply.verifrax.net">Apply</a>
-        </nav>
-      </header>
+      <div class="window" id="window" aria-hidden="true"></div>
 
-      <section class="oc-hero">
-        <span>REAL WEBGL PROJECTION RUNTIME</span>
-        <h2>VERIFRAX</h2>
-        <p>36 repositories. 9 sovereign chambers. ADMISSORIUM at the border. Rendered from signed projection data.</p>
-        <div class="oc-hero-badges">
-          <code><b data-count="repos">36</b> repos live</code>
-          <code data-runtime-status>VERIFYING_PROJECTION</code>
-        </div>
+      <section class="card" aria-labelledby="map-title">
+        <h2 id="map-title">System map</h2>
+        <dl class="kv">
+          <dt>Root</dt><dd><a href="https://www.verifrax.net/">www.verifrax.net</a></dd>
+          <dt>Docs</dt><dd><a href="https://docs.verifrax.net/">docs.verifrax.net</a></dd>
+          <dt>Proof</dt><dd><a href="https://proof.verifrax.net/">proof.verifrax.net</a></dd>
+          <dt>Verify</dt><dd><a href="https://verify.verifrax.net/">verify.verifrax.net</a></dd>
+          <dt>Authority</dt><dd><a href="https://auctoriseal.verifrax.net/">auctoriseal.verifrax.net</a></dd>
+          <dt>Runtime</dt><dd><a href="https://corpiform.verifrax.net/">corpiform.verifrax.net</a></dd>
+          <dt>Execution</dt><dd><a href="https://api.verifrax.net/">api.verifrax.net</a></dd>
+          <dt>Archive</dt><dd><a href="https://sigillarium.verifrax.net/">sigillarium.verifrax.net</a></dd>
+          <dt>Apply</dt><dd><a href="https://apply.verifrax.net/">apply.verifrax.net</a></dd>
+          <dt>Status</dt><dd><a href="https://status.verifrax.net/">status.verifrax.net</a></dd>
+        </dl>
       </section>
 
-            <!-- VERIFRAX_STATIC_OBSERVATORY_DOM_AUTHORITY -->
-      <section class="oc-main-stack-timeline" aria-label="VERIFRAX complete selectable main stack timeline" data-main-stack-shell>
-        <div class="oc-timeline-head">
-          <div>
-            <span>MAIN STACK TIMELINE</span>
-            <strong data-timeline-active-label>SYNTAGMARIUM / law</strong>
-          </div>
-          <div class="oc-timeline-actions" role="group" aria-label="Timeline modes">
-            <button type="button" data-timeline-mode="stack" aria-pressed="true">Stack <b data-timeline-mode-count="stack">9</b></button>
-            <button type="button" data-timeline-mode="artifact" aria-pressed="false">Artifacts <b data-timeline-mode-count="artifact">9</b></button>
-            <button type="button" data-timeline-mode="host" aria-pressed="false">Hosts <b data-timeline-mode-count="host">12</b></button>
-            <button type="button" data-timeline-mode="repository" aria-pressed="false">Repos <b data-timeline-mode-count="repository">36</b></button>
-            <button type="button" data-timeline-mode="package" aria-pressed="false">Packages <b data-timeline-mode-count="package">3</b></button>
-          </div>
-        </div>
-
-        <div class="oc-timeline-instruction">
-          Click any object to open its native static detail. Selection is resolved by URL fragment and CSS target state before JavaScript.
-        </div>
-
-        <div class="oc-timeline-track" role="listbox" aria-label="Selectable VERIFRAX main stack timeline" data-main-stack-timeline>
-          <a class="oc-timeline-node is-selected" role="option" aria-selected="true" tabindex="0" href="#static-timeline-detail-syntagmarium" data-static-timeline-node data-stack-id="syntagmarium" data-object-id="syntagmarium" data-stack-index="0">
-            <span>1</span>
-            <strong>SYNTAGMARIUM</strong>
-            <small>law</small>
-          </a>
-          <a class="oc-timeline-node" role="option" aria-selected="false" tabindex="-1" href="#static-timeline-detail-orbistium" data-static-timeline-node data-stack-id="orbistium" data-object-id="orbistium" data-stack-index="1">
-            <span>2</span>
-            <strong>ORBISTIUM</strong>
-            <small>state</small>
-          </a>
-          <a class="oc-timeline-node" role="option" aria-selected="false" tabindex="-1" href="#static-timeline-detail-consonorium" data-static-timeline-node data-stack-id="consonorium" data-object-id="consonorium" data-stack-index="2">
-            <span>3</span>
-            <strong>CONSONORIUM</strong>
-            <small>reconciliation</small>
-          </a>
-          <a class="oc-timeline-node" role="option" aria-selected="false" tabindex="-1" href="#static-timeline-detail-tachyrium" data-static-timeline-node data-stack-id="tachyrium" data-object-id="tachyrium" data-stack-index="3">
-            <span>4</span>
-            <strong>TACHYRIUM</strong>
-            <small>cognition</small>
-          </a>
-          <a class="oc-timeline-node" role="option" aria-selected="false" tabindex="-1" href="#static-timeline-detail-auctoriseal" data-static-timeline-node data-stack-id="auctoriseal" data-object-id="auctoriseal" data-stack-index="4">
-            <span>5</span>
-            <strong>AUCTORISEAL</strong>
-            <small>authority</small>
-          </a>
-          <a class="oc-timeline-node" role="option" aria-selected="false" tabindex="-1" href="#static-timeline-detail-corpiform" data-static-timeline-node data-stack-id="corpiform" data-object-id="corpiform" data-stack-index="5">
-            <span>6</span>
-            <strong>CORPIFORM</strong>
-            <small>execution</small>
-          </a>
-          <a class="oc-timeline-node" role="option" aria-selected="false" tabindex="-1" href="#static-timeline-detail-verifrax" data-static-timeline-node data-stack-id="verifrax" data-object-id="verifrax" data-stack-index="6">
-            <span>7</span>
-            <strong>VERIFRAX</strong>
-            <small>verification</small>
-          </a>
-          <a class="oc-timeline-node" role="option" aria-selected="false" tabindex="-1" href="#static-timeline-detail-anagnorium" data-static-timeline-node data-stack-id="anagnorium" data-object-id="anagnorium" data-stack-index="7">
-            <span>8</span>
-            <strong>ANAGNORIUM</strong>
-            <small>terminal recognition</small>
-          </a>
-          <a class="oc-timeline-node" role="option" aria-selected="false" tabindex="-1" href="#static-timeline-detail-regressorium" data-static-timeline-node data-stack-id="regressorium" data-object-id="regressorium" data-stack-index="8">
-            <span>9</span>
-            <strong>REGRESSORIUM</strong>
-            <small>terminal recourse</small>
-          </a>
-          <a class="oc-static-canonical-alias" hidden aria-hidden="true" tabindex="-1" href="#timeline:stack:admissorium">admissorium</a>
-          <!-- VERIFRAX_STATIC_TIMELINE_CANONICAL_DEEPLINK_ALIASES -->
-          <a class="oc-static-canonical-alias" hidden aria-hidden="true" tabindex="-1" href="#timeline:stack:syntagmarium">syntagmarium</a>
-          <a class="oc-static-canonical-alias" hidden aria-hidden="true" tabindex="-1" href="#timeline:stack:orbistium">orbistium</a>
-          <a class="oc-static-canonical-alias" hidden aria-hidden="true" tabindex="-1" href="#timeline:stack:consonorium">consonorium</a>
-          <a class="oc-static-canonical-alias" hidden aria-hidden="true" tabindex="-1" href="#timeline:stack:tachyrium">tachyrium</a>
-          <a class="oc-static-canonical-alias" hidden aria-hidden="true" tabindex="-1" href="#timeline:stack:auctoriseal">auctoriseal</a>
-          <a class="oc-static-canonical-alias" hidden aria-hidden="true" tabindex="-1" href="#timeline:stack:corpiform">corpiform</a>
-          <a class="oc-static-canonical-alias" hidden aria-hidden="true" tabindex="-1" href="#timeline:stack:verifrax">verifrax</a>
-          <a class="oc-static-canonical-alias" hidden aria-hidden="true" tabindex="-1" href="#timeline:stack:anagnorium">anagnorium</a>
-          <a class="oc-static-canonical-alias" hidden aria-hidden="true" tabindex="-1" href="#timeline:stack:regressorium">regressorium</a>
-          <!-- /VERIFRAX_STATIC_TIMELINE_CANONICAL_DEEPLINK_ALIASES -->
-        </div>
-
-        <div class="oc-timeline-detail" data-main-stack-detail>
-          <strong>SYNTAGMARIUM / law</strong>
-          <p>What may count?</p>
-          <dl class="oc-timeline-detail-kv">
-            <dt>Repository</dt><dd>Verifrax/SYNTAGMARIUM</dd>
-            <dt>Static authority</dt><dd>VERIFRAX_STATIC_OBSERVATORY_DOM_AUTHORITY</dd>
-          </dl>
-          <h4>Owns</h4>
-          <ul><li>constitutional law</li><li>invariants</li><li>role definitions</li><li>object schemas</li><li>transition rules</li></ul>
-          <h4>Must not own</h4>
-          <ul><li>accepted state</li><li>execution</li><li>verification verdicts</li><li>terminal recognition</li><li>terminal recourse</li></ul>
-        </div>
-        <!-- VERIFRAX_STATIC_TIMELINE_NATIVE_INTERACTION_AUTHORITY -->
-        <div class="oc-static-timeline-details" data-static-timeline-details>
-          <section id="static-timeline-detail-syntagmarium" class="oc-static-timeline-detail" data-static-timeline-detail data-stack-id="syntagmarium">
-            <h4>SYNTAGMARIUM / law</h4>
-            <p>What may count?</p>
-            <dl class="oc-timeline-detail-kv">
-              <dt>Repository</dt><dd>Verifrax/SYNTAGMARIUM</dd>
-              <dt>Static authority</dt><dd>VERIFRAX_STATIC_TIMELINE_NATIVE_INTERACTION_AUTHORITY</dd>
-            </dl>
-            <h5>Owns</h5>
-            <ul><li>constitutional law</li><li>invariants</li><li>role definitions</li><li>object schemas</li><li>transition rules</li></ul>
-            <h5>Must not own</h5>
-            <ul><li>accepted state</li><li>execution</li><li>verification verdicts</li><li>terminal recognition</li><li>terminal recourse</li></ul>
-          </section>
-          <section id="static-timeline-detail-orbistium" class="oc-static-timeline-detail" data-static-timeline-detail data-stack-id="orbistium">
-            <h4>ORBISTIUM / state</h4>
-            <p>What does count now?</p>
-            <dl class="oc-timeline-detail-kv">
-              <dt>Repository</dt><dd>Verifrax/ORBISTIUM</dd>
-              <dt>Static authority</dt><dd>VERIFRAX_STATIC_TIMELINE_NATIVE_INTERACTION_AUTHORITY</dd>
-            </dl>
-            <h5>Owns</h5>
-            <ul><li>canonical world-state</li><li>accepted epochs</li><li>state indexes</li><li>contradiction memory</li></ul>
-            <h5>Must not own</h5>
-            <ul><li>constitutional law</li><li>runtime reconciliation</li><li>authority issuance</li><li>verification verdicts</li></ul>
-          </section>
-          <section id="static-timeline-detail-consonorium" class="oc-static-timeline-detail" data-static-timeline-detail data-stack-id="consonorium">
-            <h4>CONSONORIUM / reconciliation</h4>
-            <p>What drifted, what must be repaired, and what must be quarantined?</p>
-            <dl class="oc-timeline-detail-kv">
-              <dt>Repository</dt><dd>Verifrax/CONSONORIUM</dd>
-              <dt>Static authority</dt><dd>VERIFRAX_STATIC_TIMELINE_NATIVE_INTERACTION_AUTHORITY</dd>
-            </dl>
-            <h5>Owns</h5>
-            <ul><li>collection</li><li>normalization</li><li>contradiction classification</li><li>repair planning</li><li>projection compilation</li></ul>
-            <h5>Must not own</h5>
-            <ul><li>constitutional law</li><li>accepted state of record</li><li>authority issuance</li><li>verification truth by itself</li></ul>
-          </section>
-          <section id="static-timeline-detail-tachyrium" class="oc-static-timeline-detail" data-static-timeline-detail data-stack-id="tachyrium">
-            <h4>TACHYRIUM / cognition</h4>
-            <p>What is the best bounded machine-legible candidate understanding?</p>
-            <dl class="oc-timeline-detail-kv">
-              <dt>Repository</dt><dd>Verifrax/TACHYRIUM</dd>
-              <dt>Static authority</dt><dd>VERIFRAX_STATIC_TIMELINE_NATIVE_INTERACTION_AUTHORITY</dd>
-            </dl>
-            <h5>Owns</h5>
-            <ul><li>bounded lawful cognition</li><li>ambiguity compression</li><li>candidate generation</li><li>topology reasoning</li></ul>
-            <h5>Must not own</h5>
-            <ul><li>law</li><li>accepted state</li><li>authority</li><li>execution legitimacy</li><li>verification verdict</li></ul>
-          </section>
-          <section id="static-timeline-detail-auctoriseal" class="oc-static-timeline-detail" data-static-timeline-detail data-stack-id="auctoriseal">
-            <h4>AUCTORISEAL / authority</h4>
-            <p>Who may authorize?</p>
-            <dl class="oc-timeline-detail-kv">
-              <dt>Repository</dt><dd>Verifrax/AUCTORISEAL</dd>
-              <dt>Static authority</dt><dd>VERIFRAX_STATIC_TIMELINE_NATIVE_INTERACTION_AUTHORITY</dd>
-            </dl>
-            <h5>Owns</h5>
-            <ul><li>authority-of-record</li><li>authorization objects</li><li>revocation objects</li><li>authority references</li></ul>
-            <h5>Must not own</h5>
-            <ul><li>execution runtime</li><li>verification verdicts</li><li>accepted state authority</li><li>proof publication</li></ul>
-          </section>
-          <section id="static-timeline-detail-corpiform" class="oc-static-timeline-detail" data-static-timeline-detail data-stack-id="corpiform">
-            <h4>CORPIFORM / execution</h4>
-            <p>What ran under authority?</p>
-            <dl class="oc-timeline-detail-kv">
-              <dt>Repository</dt><dd>Verifrax/CORPIFORM</dd>
-              <dt>Static authority</dt><dd>VERIFRAX_STATIC_TIMELINE_NATIVE_INTERACTION_AUTHORITY</dd>
-            </dl>
-            <h5>Owns</h5>
-            <ul><li>governed execution</li><li>execution semantics</li><li>receipt emission</li><li>authority-bound runtime legitimacy</li></ul>
-            <h5>Must not own</h5>
-            <ul><li>issuance authority</li><li>accepted state</li><li>proof publication</li><li>verifier authority</li></ul>
-          </section>
-          <section id="static-timeline-detail-verifrax" class="oc-static-timeline-detail" data-static-timeline-detail data-stack-id="verifrax">
-            <h4>VERIFRAX / verification</h4>
-            <p>What verified?</p>
-            <dl class="oc-timeline-detail-kv">
-              <dt>Repository</dt><dd>Verifrax/VERIFRAX</dd>
-              <dt>Static authority</dt><dd>VERIFRAX_STATIC_TIMELINE_NATIVE_INTERACTION_AUTHORITY</dd>
-            </dl>
-            <h5>Owns</h5>
-            <ul><li>authored protocol source</li><li>evidence root</li><li>verification boundary</li><li>verification outputs</li></ul>
-            <h5>Must not own</h5>
-            <ul><li>constitutional law</li><li>accepted state</li><li>authority issuance</li><li>governed execution</li></ul>
-          </section>
-          <section id="static-timeline-detail-anagnorium" class="oc-static-timeline-detail" data-static-timeline-detail data-stack-id="anagnorium">
-            <h4>ANAGNORIUM / terminal recognition</h4>
-            <p>What truth has now become unavoidable?</p>
-            <dl class="oc-timeline-detail-kv">
-              <dt>Repository</dt><dd>Verifrax/ANAGNORIUM</dd>
-              <dt>Static authority</dt><dd>VERIFRAX_STATIC_TIMELINE_NATIVE_INTERACTION_AUTHORITY</dd>
-            </dl>
-            <h5>Owns</h5>
-            <ul><li>terminal recognition</li><li>unavoidable meaning</li><li>recognition boundary rules</li></ul>
-            <h5>Must not own</h5>
-            <ul><li>first-instance verification</li><li>accepted state memory</li><li>burden assignment</li><li>remedy routing</li></ul>
-          </section>
-          <section id="static-timeline-detail-regressorium" class="oc-static-timeline-detail" data-static-timeline-detail data-stack-id="regressorium">
-            <h4>REGRESSORIUM / terminal recourse</h4>
-            <p>What now must follow?</p>
-            <dl class="oc-timeline-detail-kv">
-              <dt>Repository</dt><dd>Verifrax/REGRESSORIUM</dd>
-              <dt>Static authority</dt><dd>VERIFRAX_STATIC_TIMELINE_NATIVE_INTERACTION_AUTHORITY</dd>
-            </dl>
-            <h5>Owns</h5>
-            <ul><li>burden attachment</li><li>claim posture</li><li>remedy routing</li><li>escalation path</li><li>closure state</li></ul>
-            <h5>Must not own</h5>
-            <ul><li>autonomous recognition</li><li>first-instance verification</li><li>constitutional law</li><li>accepted state memory</li></ul>
-          </section>
-        </div>
-      </section>
-
-<aside class="oc-left">
-        <section>
-          <h3>Live Object Graph Observatory</h3>
-          <dl>
-            <div><dt>Repositories</dt><dd><b data-count="repos">36</b></dd></div>
-            <div><dt>Chambers</dt><dd><b data-count="chambers">9</b></dd></div>
-            <div><dt>Hosts</dt><dd><b data-count="hosts">12</b></dd></div>
-            <div><dt>Packages</dt><dd><b data-count="packages">—</b></dd></div>
-          </dl>
-        </section>
-        <section>
-          <h3>Sovereign Stack Tower</h3>
-          <ol data-stack-list>
-          <li data-static-stack-node data-stack-id="syntagmarium"><a href="#static-timeline-detail-syntagmarium">SYNTAGMARIUM</a> <small>law</small></li>
-          <li data-static-stack-node data-stack-id="orbistium"><a href="#static-timeline-detail-orbistium">ORBISTIUM</a> <small>state</small></li>
-          <li data-static-stack-node data-stack-id="consonorium"><a href="#static-timeline-detail-consonorium">CONSONORIUM</a> <small>reconciliation</small></li>
-          <li data-static-stack-node data-stack-id="tachyrium"><a href="#static-timeline-detail-tachyrium">TACHYRIUM</a> <small>cognition</small></li>
-          <li data-static-stack-node data-stack-id="auctoriseal"><a href="#static-timeline-detail-auctoriseal">AUCTORISEAL</a> <small>authority</small></li>
-          <li data-static-stack-node data-stack-id="corpiform"><a href="#static-timeline-detail-corpiform">CORPIFORM</a> <small>execution</small></li>
-          <li data-static-stack-node data-stack-id="verifrax"><a href="#static-timeline-detail-verifrax">VERIFRAX</a> <small>verification</small></li>
-          <li data-static-stack-node data-stack-id="anagnorium"><a href="#static-timeline-detail-anagnorium">ANAGNORIUM</a> <small>terminal recognition</small></li>
-          <li data-static-stack-node data-stack-id="regressorium"><a href="#static-timeline-detail-regressorium">REGRESSORIUM</a> <small>terminal recourse</small></li>
-          <a class="oc-static-canonical-alias" hidden aria-hidden="true" tabindex="-1" href="#timeline:stack:admissorium">admissorium</a>
-        </ol>
-        </section>
-      </aside>
-
-      <aside class="oc-right">
-        <section>
-          <h3>Enterprise Control</h3>
-          <p>Control above the perimeter. Open truth below.</p>
-          <div class="oc-enterprise" data-enterprise-list>
-          <a class="oc-enterprise-item" data-static-enterprise-node data-enterprise-id="control" href="#enterprise:control"><strong>Control plane</strong><span>enterprise authority remains above perimeter</span></a>
-          <a class="oc-enterprise-item" data-static-enterprise-node data-enterprise-id="licensing" href="#enterprise:licensing"><strong>Licensing</strong><span>commercial grant without truth-source transfer</span></a>
-          <a class="oc-enterprise-item" data-static-enterprise-node data-enterprise-id="audit" href="#enterprise:audit"><strong>Audit export</strong><span>machine-readable inspection evidence</span></a>
-          <a class="oc-enterprise-item" data-static-enterprise-node data-enterprise-id="deployment" href="#enterprise:deployment"><strong>Deployment perimeter</strong><span>private runtime boundary</span></a>
-          <a class="oc-enterprise-item" data-static-enterprise-node data-enterprise-id="support" href="#enterprise:support"><strong>Support channel</strong><span>operational assistance without constitutional custody</span></a>
-        </div>
-        </section>
-        <section>
-          <h3>Host Boundary Gates</h3>
-          <ul data-host-list>
-          <li data-static-host-node data-host-id="www"><a href="https://www.verifrax.net">WWW</a> <small>public root and commercial entry</small></li>
-          <li data-static-host-node data-host-id="api"><a href="https://api.verifrax.net">API</a> <small>execution host boundary</small></li>
-          <li data-static-host-node data-host-id="proof"><a href="https://proof.verifrax.net">PROOF</a> <small>proof publication</small></li>
-          <li data-static-host-node data-host-id="verify"><a href="https://verify.verifrax.net">VERIFY</a> <small>public verification</small></li>
-          <li data-static-host-node data-host-id="docs"><a href="https://docs.verifrax.net">DOCS</a> <small>reference documentation</small></li>
-          <li data-static-host-node data-host-id="apply"><a href="https://apply.verifrax.net">APPLY</a> <small>intake</small></li>
-          <li data-static-host-node data-host-id="status"><a href="https://status.verifrax.net">STATUS</a> <small>status publication</small></li>
-          <li data-static-host-node data-host-id="auctoriseal"><a href="https://auctoriseal.verifrax.net">AUCTORISEAL</a> <small>authority reference</small></li>
-          <li data-static-host-node data-host-id="corpiform"><a href="https://corpiform.verifrax.net">CORPIFORM</a> <small>runtime reference</small></li>
-          <li data-static-host-node data-host-id="cicullis"><a href="https://cicullis.verifrax.net">CICULLIS</a> <small>enforcement reference</small></li>
-          <li data-static-host-node data-host-id="sigillarium"><a href="https://sigillarium.verifrax.net">SIGILLARIUM</a> <small>archive/reference</small></li>
-          <li data-static-host-node data-host-id="github"><a href="https://github.com/Verifrax">GITHUB</a> <small>public repository perimeter</small></li>
+      <section class="card" aria-labelledby="contract-title">
+        <h2 id="contract-title">Root contract</h2>
+        <ul class="rules">
+          <li>One root. Many isolated surfaces.</li>
+          <li>Every host owns one function.</li>
+          <li>No host may absorb another host’s consequences.</li>
+          <li>Navigation belongs here; execution does not.</li>
         </ul>
-        </section>
-      </aside>
+      </section>
 
-      <aside class="oc-inspector" data-runtime-inspector>
-        <div class="oc-inspector-head">
-          <strong>Projection inspector</strong>
-          <span>Click any object</span>
+      <details class="card audit" id="audit">
+        <summary>Projection check</summary>
+        <p id="gate-summary"></p>
+        <ul class="checks" id="gate-checks"></ul>
+        <p class="fine">Pinned projection key: <span class="mono" id="key-fingerprint"></span></p>
+        <p class="fine" id="snapshot-line"></p>
+      </details>
+
+      <section class="card" aria-labelledby="authority-title">
+        <h2 id="authority-title">Host authority</h2>
+        <p>Host <code>https://www.verifrax.net</code></p>
+        <p>Repository <a href="https://github.com/Verifrax/VERIFRAX-WWW">VERIFRAX-WWW</a></p>
+        <p>Host class <code>root</code></p>
+        <p>Projection source <code>VERIFRAX-SURFACE@24061d107efdd6f2</code></p>
+        <p>Static public host.</p>
+      </section>
+
+      <section class="card" aria-labelledby="reading-title">
+        <h2 id="reading-title">Reading order</h2>
+        <div class="links">
+          <a class="pill" href="https://docs.verifrax.net/">Docs</a>
+          <a class="pill" href="https://proof.verifrax.net/">Proof</a>
+          <a class="pill" href="https://verify.verifrax.net/">Verify</a>
+          <a class="pill" href="https://auctoriseal.verifrax.net/">Authority</a>
+          <a class="pill" href="https://corpiform.verifrax.net/">Runtime</a>
+          <a class="pill" href="https://cicullis.verifrax.net/">Enforcement</a>
+          <a class="pill" href="https://sigillarium.verifrax.net/">Archive</a>
+          <a class="pill" href="https://apply.verifrax.net/">Apply</a>
+          <a class="pill" href="https://status.verifrax.net/">Status</a>
         </div>
-        <p>Every visible object is subordinate to DERIVED_PROJECTION / NOT_TRUTH_SOURCE.</p>
-      </aside>
+      </section>
 
-      <footer class="oc-bottom">
-        <div class="oc-journey">
-          <h3>Artifact Journey</h3>
-          <ol data-journey-list>
-          <li data-static-journey-node data-artifact-id="artifact-syntagmarium"><a href="#timeline:artifact:artifact-syntagmarium">SYNTAGMARIUM</a> <small>law</small></li>
-          <li data-static-journey-node data-artifact-id="artifact-orbistium"><a href="#timeline:artifact:artifact-orbistium">ORBISTIUM</a> <small>state</small></li>
-          <li data-static-journey-node data-artifact-id="artifact-consonorium"><a href="#timeline:artifact:artifact-consonorium">CONSONORIUM</a> <small>reconciliation</small></li>
-          <li data-static-journey-node data-artifact-id="artifact-tachyrium"><a href="#timeline:artifact:artifact-tachyrium">TACHYRIUM</a> <small>cognition</small></li>
-          <li data-static-journey-node data-artifact-id="artifact-auctoriseal"><a href="#timeline:artifact:artifact-auctoriseal">AUCTORISEAL</a> <small>authority</small></li>
-          <li data-static-journey-node data-artifact-id="artifact-corpiform"><a href="#timeline:artifact:artifact-corpiform">CORPIFORM</a> <small>execution</small></li>
-          <li data-static-journey-node data-artifact-id="artifact-verifrax"><a href="#timeline:artifact:artifact-verifrax">VERIFRAX</a> <small>verification</small></li>
-          <li data-static-journey-node data-artifact-id="artifact-anagnorium"><a href="#timeline:artifact:artifact-anagnorium">ANAGNORIUM</a> <small>terminal recognition</small></li>
-          <li data-static-journey-node data-artifact-id="artifact-regressorium"><a href="#timeline:artifact:artifact-regressorium">REGRESSORIUM</a> <small>terminal recourse</small></li>
-        </ol>
-        </div>
-        <div class="oc-proofline">
-          <span>Projection <b data-projection-id>loading</b></span>
-          <span>Render <b data-render-permission>VERIFYING_PROJECTION</b></span>
-          <span>DERIVED_PROJECTION / NOT_TRUTH_SOURCE</span>
-        </div>
-      </footer>
-    </section>
+      <p class="fine">The picture is a derived projection drawn from signed data. It is not a truth source.</p>
+      <noscript><p class="fine">The 3D world needs JavaScript. Every link on this page works without it.</p></noscript>
+    </div>
 
-    <section id="static-root-contract" class="surface-fallback-root" aria-label="Static VERIFRAX root contract fallback">
-      <div class="surface-fallback-head">
-        <span>STATIC ROOT CONTRACT</span>
-        <strong>Fallback doctrine remains available below the Observatory.</strong>
-      </div>
-    <div class="surface-id">VERIFRAX / www</div>
-    <h1 class="surface-title">VERIFRAX</h1>
-    <p class="surface-role">Canonical public entry for the VERIFRAX system.</p>
-    <p class="surface-boundary">This surface is the public root only. It presents entry and routing only. It does not issue authority, execute governed actions, verify published material, publish proof, serve archive/reference, or accept intake.</p>
-
-    <div class="divider"></div>
-
-    <section class="panel">
-      <h2>System map</h2>
-      <dl class="kv">
-        <dt>Root</dt><dd><a href="https://www.verifrax.net/">https://www.verifrax.net</a></dd>
-<dt>Docs</dt><dd><a href="https://docs.verifrax.net/">https://docs.verifrax.net</a></dd>
-<dt>Proof</dt><dd><a href="https://proof.verifrax.net/">https://proof.verifrax.net</a></dd>
-<dt>Verify</dt><dd><a href="https://verify.verifrax.net/">https://verify.verifrax.net</a></dd>
-<dt>Authority</dt><dd><a href="https://auctoriseal.verifrax.net/">https://auctoriseal.verifrax.net</a></dd>
-<dt>Runtime</dt><dd><a href="https://corpiform.verifrax.net/">https://corpiform.verifrax.net</a></dd>
-<dt>Execution</dt><dd><a href="https://api.verifrax.net/">https://api.verifrax.net</a></dd>
-<dt>Archive</dt><dd><a href="https://sigillarium.verifrax.net/">https://sigillarium.verifrax.net</a></dd>
-<dt>Apply</dt><dd><a href="https://apply.verifrax.net/">https://apply.verifrax.net</a></dd>
-<dt>Status</dt><dd><a href="https://status.verifrax.net/">https://status.verifrax.net</a></dd>
-      </dl>
-    </section>
-
-    <section class="panel">
-      <h2>Root contract</h2>
-      <ul class="list-tight">
-        <li>One root. Many isolated surfaces.</li>
-<li>Every host owns one function.</li>
-<li>No host may absorb another host’s consequences.</li>
-<li>Navigation belongs here; execution does not.</li>
-      </ul>
-    </section>
-
-    <section class="panel">
-      <h2>Host authority</h2>
-      <p>Host <code>https://www.verifrax.net</code></p>
-      <p>Repository <a href="https://github.com/Verifrax/VERIFRAX-WWW">VERIFRAX-WWW</a></p>
-      <p>Host class <code>root</code></p>
-      <p>Projection source <code>VERIFRAX-SURFACE@7a049dda637b9a89</code></p>
-      <p>Static public host.</p>
-    </section>
-
-    <section class="panel">
-      <h2>Reading order</h2>
-      <div class="links">
-        <a class="pill" href="https://docs.verifrax.net/">Docs</a>
-<a class="pill" href="https://proof.verifrax.net/">Proof</a>
-<a class="pill" href="https://verify.verifrax.net/">Verify</a>
-<a class="pill" href="https://auctoriseal.verifrax.net/">Authority</a>
-<a class="pill" href="https://corpiform.verifrax.net/">Runtime</a>
-<a class="pill" href="https://cicullis.verifrax.net/">Enforcement</a>
-<a class="pill" href="https://sigillarium.verifrax.net/">Archive</a>
-<a class="pill" href="https://apply.verifrax.net/">Apply</a>
-<a class="pill" href="https://status.verifrax.net/">Status</a>
-      </div>
-    </section>
-
-    </section>
-
-
-
-    <section id="observatory-render-gate" class="observatory-render-gate" aria-label="VERIFRAX Observatory render permission">
-      <div class="observatory-gate-head">
-        <div>
-          <span class="observatory-gate-kicker">VERIFRAX CONSTITUTIONAL OBSERVATORY</span>
-          <strong>Render permission: VERIFYING_PROJECTION</strong>
-        </div>
-      </div>
-      <div class="observatory-gate-strip">
-        <span>PROJECTION: unloaded</span>
-        <span>WARNING: DERIVED_PROJECTION / NOT_TRUTH_SOURCE</span>
-      </div>
-    </section>
-
-        <!-- VERIFRAX_CHAINLOCK_PROJECTION_METADATA_BEGIN -->
+    <canvas class="world" id="stage" tabindex="0" aria-label="The VERIFRAX system in three dimensions. It fills the window behind the page. Drag to turn. Hold Ctrl or Command and scroll to zoom. Pick anything to read what it is."></canvas>
+    <div class="plan" id="plan" hidden></div>
+    <div class="labels" id="labels"></div>
+    <button class="mode" id="mode" type="button" data-mode="pending" aria-controls="audit"><span class="mode-dot" aria-hidden="true"></span><span id="mode-text">CHECKING</span></button>
+    <div class="inspector" id="inspector" role="status" hidden>
+      <button class="x" id="inspector-close" type="button" aria-label="Close">×</button>
+      <p class="tag" id="inspector-kind"></p>
+      <h3 id="inspector-name"></h3>
+      <p id="inspector-text"></p>
+      <div class="inspector-actions" id="inspector-actions"></div>
+    </div>
+      <!-- VERIFRAX_CHAINLOCK_PROJECTION_METADATA_BEGIN -->
       <script id="verifrax-chainlock-projection-metadata" type="application/json">
 {
   "object_type": "RootProjectionCountOntology",
@@ -436,7 +140,5 @@
       </section>
       <!-- VERIFRAX_CHAINLOCK_PROJECTION_METADATA_END -->
   </main>
-  <script src="assets/observatory-render-gate.js" defer></script>
-  <script type="module" src="assets/observatory-webgl-runtime.js"></script>
 </body>
 </html>

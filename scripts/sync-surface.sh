@@ -10,16 +10,12 @@ need() {
   fi
 }
 
-need index.html 'id="observatory-webgl-runtime"'
-need 404.html 'id="observatory-webgl-runtime"'
-need index.html 'assets/observatory-webgl-runtime.js'
-need 404.html 'assets/observatory-webgl-runtime.js'
-need index.html 'FULL_OBSERVATORY'
-need 404.html 'FULL_OBSERVATORY'
-need assets/surface.css 'VCO REAL3D VIEWPORT HARDENING'
-need assets/surface.css 'height:100svh'
-need assets/surface.css 'overflow:hidden'
-need assets/observatory-webgl-runtime.js 'VCO REAL3D ANTI TOY RUNTIME AUTHORITY'
-need assets/observatory-webgl-runtime.js 'VCO_REAL3D_ANTI_TOY_RUNTIME_API'
+# One world: the root page runs the scene of /next and brings none of its own.
+need index.html 'assets/world/home.js'
+need index.html 'assets/world/home.css'
+need index.html 'next/assets/scene.js'
+need index.html 'class="world" id="stage"'
+need assets/world/home.js '../../next/assets/scene.js'
+need assets/world/home.css '.home .world { position: fixed;'
 
 echo "ok: www"

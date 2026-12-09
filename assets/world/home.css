@@ -1,0 +1,184 @@
+/*
+ * VERIFRAX root: the page's place inside the one 3D world.
+ *
+ * One scene fills the whole window and has no frame: no box, no border, no corner. It is the scene of
+ * www.verifrax.net/next and verify.verifrax.net, drawn by the same modules from the same signed data.
+ * The page is a column of words and links floating in it. On a wide screen the column is on the left
+ * and the world has the rest. On a narrow one a gap in the column lets the world through.
+ */
+:root {
+  --bg: #05090f;
+  --panel: #0b1220;
+  --panel-2: #0e1626;
+  --border: #1b2840;
+  --text: #edf2f7;
+  --soft: #b6c2cf;
+  --dim: #8494aa;
+  --accent: #73d0ff;
+  --accent-2: #8ce1ff;
+  --code: #111823;
+  --proven: #5ee2a0;
+  --self: #f2c46d;
+  --none: #6f8099;
+  --failed: #ff6b6b;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --column: 520px;
+  --bar: 64px;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 var(--sans); -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }
+a { color: var(--accent-2); text-underline-offset: 3px; }
+h1, h2, h3, p, ul, dl, dd { margin: 0; }
+ul { padding: 0; list-style: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+code, .mono { font-family: var(--mono); font-size: 0.92em; }
+code { padding: 2px 6px; border: 1px solid var(--border); border-radius: 6px; background: var(--code); overflow-wrap: anywhere; }
+:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; border-radius: 6px; }
+
+/* ---------- the page: a column that floats in the world ---------- */
+.home {
+  position: relative; z-index: 0; min-height: 100vh; min-height: 100dvh; pointer-events: none;
+  padding: 0 max(clamp(18px, 4vw, 56px), calc((100% - var(--column)) / 2)) 72px;
+}
+.home > .bar, .home > .column > * { pointer-events: auto; }
+/* What keeps the words readable over the world: a shade that belongs to the column and scrolls with it. */
+.home::before {
+  content: ""; position: absolute; z-index: -2; left: 0; top: 0; width: 100%; height: 560px; pointer-events: none;
+  background: linear-gradient(180deg, rgba(5, 9, 15, 0.94) 0%, rgba(5, 9, 15, 0.82) 70%, rgba(5, 9, 15, 0) 100%);
+}
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; min-height: var(--bar); padding: 14px 0 8px; }
+.mark { color: var(--text); font: 700 15px/1 var(--mono); letter-spacing: 0.42em; text-decoration: none; }
+.nav { display: flex; gap: 4px 18px; flex-wrap: wrap; }
+.nav a { display: inline-flex; align-items: center; min-height: 32px; color: var(--soft); font: 600 12px/1 var(--mono); letter-spacing: 0.08em; text-decoration: none; text-transform: uppercase; }
+.nav a:hover { color: #fff; }
+.column { max-width: var(--column); padding-top: 26px; }
+.kicker { color: var(--accent); font: 600 12px/1.2 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; }
+.column h1 { margin: 10px 0 6px; font: 800 clamp(44px, 6vw, 68px)/0.98 var(--sans); letter-spacing: -0.04em; }
+.statement { font: 650 clamp(21px, 2.2vw, 26px)/1.2 var(--sans); letter-spacing: -0.01em; }
+.lead { margin-top: 8px; color: var(--soft); font-size: 16px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 14px;
+  border: 1px solid var(--border); font: 650 16px/1 var(--sans); text-decoration: none; white-space: nowrap;
+}
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #04121c; }
+.btn.primary:hover { background: var(--accent-2); }
+.btn.ghost { background: rgba(11, 18, 32, 0.72); color: var(--accent-2); border-color: #2a3f5f; }
+.btn.ghost:hover { border-color: var(--accent-2); }
+.fine { margin-top: 14px; color: var(--dim); font-size: 13.5px; line-height: 1.45; }
+.fine:empty { display: none; }
+.boundary { margin-top: 10px; color: var(--dim); font-size: 13.5px; line-height: 1.45; }
+.window { height: clamp(150px, 36vh, 360px); pointer-events: none; }
+.card {
+  margin-top: 22px; padding: 22px 24px 20px; border: 1px solid var(--border); border-radius: 20px;
+  background: linear-gradient(180deg, rgba(14, 22, 38, 0.96), rgba(8, 13, 22, 0.98));
+}
+.card h2, .card summary { font: 650 17px/1.2 var(--sans); letter-spacing: -0.01em; }
+.card summary { cursor: pointer; font: 600 12px/1.2 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--soft); }
+.card p { margin-top: 10px; color: var(--soft); font-size: 14.5px; }
+.kv { display: grid; grid-template-columns: minmax(96px, auto) 1fr; gap: 8px 18px; margin-top: 12px; font-size: 14.5px; }
+.kv dt { color: var(--dim); font: 500 13px/1.6 var(--mono); }
+.rules { margin-top: 10px; }
+.rules li { padding: 5px 0 5px 16px; color: var(--soft); font-size: 14.5px; background: radial-gradient(circle at 4px 14px, var(--accent) 0 2px, transparent 3px) no-repeat; }
+.links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.pill { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border: 1px solid var(--border); border-radius: 999px; color: var(--soft); font: 600 11.5px/1 var(--mono); letter-spacing: 0.08em; text-decoration: none; text-transform: uppercase; }
+.pill:hover { color: #fff; border-color: var(--accent-2); }
+.checks { margin-top: 10px; }
+.checks li { position: relative; padding: 6px 0 6px 20px; color: var(--soft); font-size: 14px; line-height: 1.4; border-top: 1px solid rgba(27, 40, 64, 0.7); }
+.checks li::before { content: ""; position: absolute; left: 2px; top: 13px; width: 8px; height: 8px; border-radius: 50%; background: var(--none); }
+.checks li[data-status="pass"]::before { background: var(--proven); }
+.checks li[data-status="fail"]::before { background: var(--failed); }
+.checks li[data-status="unconfirmed"]::before, .checks li[data-status="warn"]::before { background: var(--self); }
+.checks small { display: block; color: var(--dim); font-size: 12.5px; overflow-wrap: anywhere; }
+@media (min-width: 900px) {
+  .home { padding: 0 clamp(18px, 4vw, 56px) 72px; }
+  .home::before {
+    width: min(100%, 820px); height: 100%;
+    background: linear-gradient(90deg, rgba(5, 9, 15, 0.95) 0%, rgba(5, 9, 15, 0.86) 62%, rgba(5, 9, 15, 0) 100%);
+  }
+  .window { display: none; }
+  .bar { justify-content: space-between; padding-right: 190px; }
+}
+@media (max-width: 899px) {
+  /* The projection badge floats in the top corner. The links sit on their own row below the name. */
+  .bar { padding-right: 0; row-gap: 26px; }
+  .nav { flex-basis: 100%; }
+}
+/* The page for an address that is not published: the same column, with no world behind it. */
+.home.plain::before { display: none; }
+
+/* ---------- the world: fixed to the window, behind the page, frameless ---------- */
+.home .world { position: fixed; z-index: -4; left: 0; top: 0; width: 100vw; height: 100vh; height: 100dvh; display: block; border: 0; touch-action: pan-y; pointer-events: auto; }
+/* Keyboard focus on the world is shown as a line along the foot of the window, not as a ring: a ring here would be a frame. */
+.home .world:focus-visible { outline: 0; border-radius: 0; box-shadow: inset 0 -3px 0 var(--accent-2); }
+.home .labels { position: fixed; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; transition: opacity 0.2s; }
+.home .labels[data-covered="true"] { opacity: 0; }
+.home .labels[data-covered="true"] .l3d { pointer-events: none; }
+.home .l3d {
+  position: absolute; left: 0; top: 0; padding: 3px 7px; border: 1px solid transparent; border-radius: 6px;
+  background: rgba(5, 9, 15, 0.62); color: var(--soft); font: 600 10.5px/1.2 var(--mono); letter-spacing: 0.09em;
+  white-space: nowrap; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.2s, visibility 0.2s;
+  will-change: transform;
+}
+.home .l3d.on { opacity: 1; visibility: visible; pointer-events: auto; }
+.home .l3d.sel { color: #fff; border-color: rgba(255, 255, 255, 0.7); }
+.home .l3d-front_gate { color: var(--accent-2); border-color: rgba(115, 208, 255, 0.35); }
+.home .l3d-stage { font-size: 9.5px; }
+.home .l3d-stage[data-state="proven"] { color: var(--proven); border-color: rgba(94, 226, 160, 0.5); }
+.home .l3d-stage[data-state="self"] { color: var(--self); border-color: rgba(242, 196, 109, 0.5); }
+.home .l3d-stage[data-state="failed"] { color: var(--failed); border-color: rgba(255, 107, 107, 0.6); }
+.home .l3d-stage[data-state="none"] { color: var(--none); }
+
+/* Without WebGL the same layout is drawn flat, in the same place and just as frameless. */
+.home .plan { position: fixed; z-index: -4; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 8px; pointer-events: auto; }
+.home .plan svg { flex: 1 1 auto; min-height: 0; width: 100%; }
+.home .plan text { font: 600 0.62px var(--mono); fill: var(--soft); letter-spacing: 0.04px; text-anchor: middle; }
+.home .plan .p-ring { fill: none; stroke: rgba(115, 208, 255, 0.16); stroke-width: 0.04; }
+.home .plan .p-rail { stroke: rgba(140, 225, 255, 0.35); stroke-width: 0.05; }
+.home .plan .p-unit { fill: #0e1a2c; stroke: var(--accent); stroke-width: 0.07; cursor: pointer; }
+.home .plan .p-unit.sel { stroke: #fff; stroke-width: 0.14; }
+.home .plan .p-small { stroke-width: 0.05; stroke: rgba(115, 208, 255, 0.55); }
+.home .plan .p-stage { fill: none; stroke: #2a3a52; stroke-width: 0.12; cursor: pointer; }
+.home .plan .p-stage[data-state="proven"] { stroke: var(--proven); fill: rgba(94, 226, 160, 0.35); }
+.home .plan .p-stage[data-state="self"] { stroke: var(--self); fill: rgba(242, 196, 109, 0.25); }
+.home .plan .p-stage[data-state="failed"] { stroke: var(--failed); fill: rgba(255, 107, 107, 0.3); }
+.home .plan .p-stage[data-state="none"] { stroke: var(--none); }
+.home .plan[data-mode="BLOCKED_PROJECTION"] .p-unit { fill: none; stroke: var(--dim); }
+.home .plan-caption { flex: 0 0 auto; margin: 0 0 4px; text-align: center; font: 10px/1.4 var(--mono); color: var(--dim); letter-spacing: 0.08em; }
+
+.home .mode {
+  position: fixed; z-index: 5; top: calc(env(safe-area-inset-top, 0px) + 15px); right: 14px; pointer-events: auto;
+  display: inline-flex; align-items: center; gap: 8px; min-height: 34px; padding: 0 12px; border-radius: 999px;
+  border: 1px solid var(--border); background: rgba(11, 18, 32, 0.82); font: 600 10.5px/1 var(--mono); letter-spacing: 0.12em; color: var(--soft);
+}
+.home .mode-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--dim); }
+.home .mode[data-mode="FULL_OBSERVATORY"] .mode-dot { background: var(--proven); box-shadow: 0 0 10px var(--proven); }
+.home .mode[data-mode="SAFE_PROJECTION"] .mode-dot { background: var(--self); }
+.home .mode[data-mode="BLOCKED_PROJECTION"] .mode-dot { background: var(--failed); }
+.home .mode[data-mode="SAFE_PROJECTION"] { border-color: rgba(242, 196, 109, 0.45); }
+.home .mode[data-mode="BLOCKED_PROJECTION"] { border-color: rgba(255, 107, 107, 0.55); color: #ffd3d3; }
+
+.home .inspector {
+  position: fixed; z-index: 5; right: 14px; bottom: calc(env(safe-area-inset-bottom, 0px) + 14px); width: min(400px, calc(100vw - 28px));
+  padding: 14px 44px 14px 16px; pointer-events: auto;
+  border: 1px solid var(--border); border-radius: 16px; background: rgba(11, 18, 32, 0.94); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+.home .inspector h3 { margin: 2px 0 0; font: 650 19px/1.2 var(--sans); letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.home .inspector p { margin: 6px 0 0; font-size: 14.5px; line-height: 1.4; color: var(--soft); }
+.home .inspector .tag { margin: 0; font: 600 10px/1.2 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+.home .inspector-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 8px; }
+.home .inspector-actions:empty { display: none; }
+.home .x {
+  position: absolute; top: 6px; right: 6px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent;
+  color: var(--soft); font: 400 24px/1 var(--sans);
+}
+.home .x:hover { color: #fff; background: rgba(255, 255, 255, 0.06); }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+/* The gap is open: what is seen and touched through it is the world. */
+.home > .column > .window { pointer-events: none; }

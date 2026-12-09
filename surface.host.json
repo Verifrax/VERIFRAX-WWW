@@ -18,9 +18,40 @@
     "Apply": "https://apply.verifrax.net",
     "Status": "https://status.verifrax.net"
   },
-  "observatoryRenderGate": true,
-  "observatoryWebglRuntime": true,
-  "observatoryFirstViewport": true,
+  "world": {
+    "statement": "Proof for machine action.",
+    "actions": [
+      {
+        "label": "Seal a file",
+        "href": "next/#seal",
+        "primary": true
+      },
+      {
+        "label": "Verify a proof",
+        "href": "https://verify.verifrax.net/"
+      }
+    ],
+    "navigation": [
+      {
+        "label": "Repositories",
+        "href": "https://github.com/Verifrax"
+      },
+      {
+        "label": "Documentation",
+        "href": "https://docs.verifrax.net/"
+      },
+      {
+        "label": "API",
+        "href": "https://api.verifrax.net/"
+      },
+      {
+        "label": "Apply",
+        "href": "https://apply.verifrax.net/"
+      }
+    ],
+    "stylesheet": "assets/world/home.css",
+    "module": "assets/world/home.js"
+  },
   "systemControlState": "SYSTEM_CONTROL_MAP_OPEN",
   "systemComplete": false,
   "hostControlRole": "root-router",
