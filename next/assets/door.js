@@ -786,6 +786,12 @@ function wire() {
 }
 
 function readSharedProof() {
+  /* #seal and #verify open the station on that tab, so another page can lead straight into either. */
+  const entry = /^#(seal|verify)$/.exec(location.hash);
+  if (entry) {
+    openStation(entry[1], false);
+    return;
+  }
   const match = /[#&]p=([A-Za-z0-9_-]+)/.exec(location.hash);
   if (!match) return;
   try {

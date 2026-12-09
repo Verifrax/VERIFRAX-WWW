@@ -29,3 +29,5 @@ jobs:
 
       - name: The page itself, in a real browser
         run: node scripts/check-front-door.mjs --require-browser
+      - name: The root page, in the same world, in a real browser
+        run: node scripts/check-homepage.mjs --require-browser

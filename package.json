@@ -8,18 +8,12 @@
   "scripts": {
     "check:observatory-constitution": "node scripts/check-observatory-constitution.mjs",
     "check:observatory-attestation": "node scripts/check-observatory-attestation.mjs",
-    "check:observatory-runtime-boot": "node scripts/check-observatory-runtime-boot.mjs",
-    "check:observatory-real3d-hardening": "node scripts/check-observatory-real3d-hardening.mjs",
-    "check:observatory": "npm run check:observatory-constitution && npm run check:observatory-attestation && npm run check:observatory-runtime-boot && npm run check:observatory-real3d-hardening && npm run check:observatory-terminal-visual-doctrine && npm run check:observatory-terminal-runtime-doctrine && npm run check:observatory-browser-authority",
-    "check:observatory-browser-authority": "node scripts/check-observatory-browser-authority.cjs",
-    "check:observatory-terminal-visual-doctrine": "node scripts/check-observatory-terminal-visual-doctrine.mjs",
-    "check:observatory-terminal-runtime-doctrine": "node scripts/check-observatory-terminal-runtime-doctrine.cjs",
-    "check:observatory-live-runtime-doctrine": "node scripts/check-observatory-live-runtime-doctrine.cjs",
+    "check:homepage": "node scripts/check-homepage.mjs",
+    "check:front-door": "node scripts/check-front-door.mjs",
+    "check:observatory": "npm run check:observatory-constitution && npm run check:observatory-attestation && npm run check:homepage",
     "emit:search-metadata": "node scripts/emit-search-metadata.cjs",
     "postbuild": "node scripts/emit-search-metadata.cjs",
     "build": "npm run emit:search-metadata",
-    "check:verifrax-org36-public-surface-authority-witness": "node scripts/check-verifrax-org36-public-surface-authority-witness.cjs",
-    "check:verifrax-org36-observatory-runtime-convergence": "node scripts/check-verifrax-org36-observatory-runtime-convergence.cjs",
     "check:system-completion-integrity": "node scripts/check-system-completion-integrity.mjs"
   }
 }

@@ -39,8 +39,11 @@ jobs:
           test -f dist/index.html
           test -f dist/404.html
           test -f dist/CNAME
-          test -f dist/assets/surface.css
-          test -f dist/assets/observatory-render-gate.js
+          test -f dist/assets/world/home.css
+          test -f dist/assets/world/home.js
+          test -f dist/next/assets/scene.js
+          test -f dist/next/assets/gate.js
+          test -f dist/next/assets/layout.js
           test -f dist/data/verifrax-observatory.json
           test -f dist/data/projection-attestation.json
           test -f dist/system/index.html
@@ -50,8 +53,8 @@ jobs:
           test -f dist/next/assets/proof.js
           test -f dist/next/vendor/three.module.min.js
           grep -Fx "www.verifrax.net" dist/CNAME
-          grep -q "observatory-render-gate" dist/index.html
-          grep -q "assets/observatory-render-gate.js" dist/index.html
+          grep -q "assets/world/home.js" dist/index.html
+          grep -q "next/assets/scene.js" dist/index.html
           grep -q "DERIVED_PROJECTION" dist/data/verifrax-observatory.json
           grep -q "SYSTEM_CONTROL_MAP_OPEN" dist/system-control.json
           grep -q "SYSTEM_CONTROL_MAP_OPEN" dist/system/index.html

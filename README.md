@@ -137,6 +137,18 @@ Publication here is not proof publication.
 Publication here is not archive/reference.
 Publication here is not intake.
 
+## One world
+
+The root page, the front door at `/next` and `verify.verifrax.net` draw the same 3D world.
+
+- The root page brings no scene of its own. `assets/world/home.js` imports the gate, the layout and the scene from `next/assets/` and reads the signed projection under `data/`.
+- `verify.verifrax.net` runs byte-for-byte copies of the same files and checks them against this repository.
+- The scene is the page's space: one canvas fixed to the window, with no frame. The page floats in it.
+- The root page routes and executes nothing. Its actions are links: sealing happens at `/next`, verification at `verify.verifrax.net`.
+- The picture is a derived projection drawn from signed data. It is not a truth source.
+
+`node scripts/check-homepage.mjs` checks this in the files and in a real browser.
+
 ## Package / host / repo truth
 
 Repository truth for VERIFRAX-WWW lives in this repository.
